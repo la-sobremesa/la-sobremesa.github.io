@@ -454,6 +454,7 @@ body[data-screen="game"] button.ghost{background:var(--paper); color:#6b4329; bo
 body[data-screen="game"] button.warn,body[data-screen="game"] .calls .warn{background:#c8574c; color:#fffaf0; box-shadow:0 3px 0 #9c3b30}
 body[data-screen="game"] .calls .alt{background:#f3c0b9; color:#3a2617; box-shadow:0 3px 0 #d99a90}
 body[data-screen="game"] button:disabled{opacity:.5}
+body[data-screen="game"] .pile:disabled{opacity:1}
 body[data-screen="game"] .pile{background:none; box-shadow:none; border-radius:0; color:#f4e8d2}
 body[data-screen="game"] .chipbtn{background:var(--paper); color:#6b2d8c; border:2px solid #6b2d8c; box-shadow:none; padding:1px 10px; font-size:.8rem}
 body[data-screen="game"] .chipbtn.on{background:#6b2d8c; color:#fffaf0}
@@ -498,6 +499,80 @@ body[data-screen="game"] .overlay h2{color:#3f2614}
 body[data-screen="game"] .scores th, body[data-screen="game"] .scores td{border-bottom-color:var(--cream-2)}
 body[data-screen="game"] .netbar{border-radius:14px}
 
+/* ================= Ojo de Gato ================= */
+.pcard .big{font-size:calc(var(--card-w) * .5)}
+.pcard .zero{position:absolute; left:0; right:0; bottom:calc(var(--card-w) * .2); text-align:center; font:800 calc(var(--card-w) * .12)/1 "Nunito", sans-serif; color:#a8241c}
+.game .art.g3{background:#cfe0f2}
+.otable{border-radius:50% / 22%; background:radial-gradient(ellipse at 50% 40%, #3c7a57, #285c40 78%); box-shadow:inset 0 0 0 8px #6b4329, 0 8px 0 rgba(58,38,23,.18); padding:24px 14px 22px; display:flex; flex-direction:column; gap:16px; color:#f4e8d2}
+.oopps{display:flex; flex-wrap:wrap; gap:12px 18px; justify-content:center}
+.oseat{display:flex; flex-direction:column; align-items:center; gap:4px}
+.oseat .nm{font:700 .85rem "Fredoka", sans-serif; background:#3f2614; color:#f4e8d2; padding:2px 10px; border-radius:20px; max-width:120px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.oseat.turn .nm{background:#e9b44c; color:#3a2617}
+.oseat.locked .oboard{opacity:.75}
+.oboard{display:grid; grid-template-columns:repeat(2, auto); gap:5px; justify-content:center; --card-w:28px}
+.oboard.mine{grid-template-columns:repeat(4, auto); gap:10px; --card-w:clamp(58px, 17vw, 78px)}
+@media (max-width:420px){ .oboard.mine{grid-template-columns:repeat(2, auto)} }
+.oslot.empty{width:var(--card-w); aspect-ratio:5/7; border:2px dashed rgba(139,115,90,.4); border-radius:6px}
+.oboard .card.pick{cursor:pointer; box-shadow:0 0 0 3px #e9b44c, 0 4px 10px rgba(0,0,0,.3); animation:pickglow 1.4s ease-in-out infinite}
+.oboard .card.sel{transform:translateY(-6px); box-shadow:0 0 0 3px #c8574c, 0 8px 14px rgba(0,0,0,.35); animation:none}
+.oboard .card.peek{box-shadow:0 0 0 3px #9fd1b3, 0 0 16px rgba(159,209,179,.9)}
+@keyframes pickglow{0%,100%{box-shadow:0 0 0 3px #e9b44c, 0 4px 10px rgba(0,0,0,.3)} 50%{box-shadow:0 0 0 5px rgba(233,180,76,.55), 0 4px 10px rgba(0,0,0,.3)}}
+.ocenter{display:flex; gap:18px; justify-content:center; align-items:flex-end; --card-w:clamp(52px, 14vw, 66px)}
+.odrawn{display:flex; flex-direction:column; align-items:center; gap:6px; transform:rotate(4deg)}
+.odrawn .card{box-shadow:0 0 0 3px #e9b44c, 0 10px 18px rgba(0,0,0,.4)}
+.otable .label{color:#f4e8d2}
+.ohelp{text-align:center; color:#8a735a; margin:-6px 0 0}
+.omine{align-items:center}
+.omine .handbar{width:100%}
+.omine.locked{outline:3px dashed #c8574c; outline-offset:-3px}
+button.miau{background:#c8574c !important; color:#fffaf0 !important; box-shadow:0 4px 0 #9c3b30 !important; font-size:1.25rem !important; padding:.55em 1.6em !important}
+button.snapbtn{background:#cfe0f2 !important; color:#1d3b57 !important; box-shadow:0 3px 0 #9db8d3 !important; padding:.4em 1em !important; font-size:.9rem !important}
+.opeek{text-align:center; align-items:center; max-width:420px !important}
+.opeekcards{display:flex; gap:14px; justify-content:center; --card-w:84px; padding:6px 0}
+.oend{display:flex; flex-direction:column; gap:6px; padding:8px 0; border-bottom:2px dashed #f1e2c6}
+.oend .who{display:flex; gap:8px; align-items:baseline; flex-wrap:wrap}
+.oend .who b{margin-left:auto; font:700 1.1rem "Fredoka", sans-serif}
+.oend.caller strong::after{content:" · ¡Miau!"; color:#c8574c}
+.oend .mini{display:flex; gap:4px; flex-wrap:wrap; --card-w:40px}
+.modes{display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+.chipm{background:#fffaf0; color:#6b4329; border:2px solid #f1e2c6; border-radius:999px; padding:6px 14px; font:700 .9rem "Fredoka", sans-serif; box-shadow:none}
+.chipm.on{background:#e9b44c; border-color:#e9b44c; color:#3a2617}
+@media (prefers-reduced-motion: reduce){ .oboard .card.pick{animation:none} }
+
+/* ================= Chat de la mesa: claro, con burbujas y frases rápidas ================= */
+#chat .chatbtn{display:inline-flex; align-items:center; gap:7px; background:#3f2614; color:#fffaf0; border-radius:999px; padding:.65em 1.15em; font:700 1rem "Fredoka", "Nunito", sans-serif; box-shadow:0 6px 16px rgba(58,38,23,.3)}
+#chat .chatbtn svg{width:18px; height:18px; fill:#e9b44c}
+#chat .chatbtn .badge{background:#c8574c; color:#fffaf0; border-radius:999px; min-width:1.5em; padding:0 .45em; font-size:.8rem; line-height:1.5em; text-align:center}
+#chat .chatbox{width:min(360px, calc(100vw - 28px)); height:min(66vh, 520px); max-height:none; background:#f8eedc; color:#3a2617; border:0; border-radius:24px; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 16px 40px rgba(58,38,23,.35); font-family:"Nunito", system-ui, sans-serif}
+#chat .chathead{display:flex; justify-content:space-between; align-items:center; gap:10px; padding:22px 14px 10px 16px; border:0; color:#3f2614;
+  background:
+    radial-gradient(circle at 12px 0, #e98f86 11px, transparent 12px) 0 12px/24px 10px repeat-x,
+    repeating-linear-gradient(90deg, rgba(255,255,255,.55) 0 10px, transparent 10px 20px) 0 0/100% 12px no-repeat,
+    linear-gradient(#e98f86, #e98f86) 0 0/100% 12px no-repeat, #fffaf0}
+#chat .chathead strong{display:block; font:700 1.15rem "Fredoka", sans-serif}
+#chat .chathead span{font-size:.78rem; color:#8a735a}
+#chat .chatx{width:34px; height:34px; padding:0; border-radius:50%; background:#f1e2c6; color:#6b4329; font:700 1.3rem/1 "Fredoka", sans-serif; box-shadow:none}
+#chat .chatlist{flex:1; overflow-y:auto; padding:12px 12px 6px; display:flex; flex-direction:column; gap:4px; min-height:0}
+#chat .msg{display:flex; align-items:flex-end; gap:7px; max-width:88%; align-self:flex-start; margin-top:6px}
+#chat .msg.cont{margin-top:0}
+#chat .msg.mine{align-self:flex-end; flex-direction:row-reverse}
+#chat .mav{width:28px; height:28px; border-radius:50%; flex:none; display:grid; place-items:center; color:#fff; font:700 .85rem "Fredoka", sans-serif}
+#chat .msg.cont .mav{visibility:hidden}
+#chat .mb{background:#fffaf0; color:#3a2617; border-radius:18px 18px 18px 6px; padding:7px 12px; box-shadow:0 2px 0 rgba(58,38,23,.08); overflow-wrap:anywhere; font-size:.95rem; line-height:1.35}
+#chat .msg.cont .mb{border-radius:18px 18px 18px 6px}
+#chat .mb b{display:block; font:700 .74rem "Fredoka", sans-serif; margin-bottom:1px}
+#chat .msg.mine .mb{background:#e9b44c; color:#3a2617; border-radius:18px 18px 6px 18px}
+#chat .chatempty{margin:auto; text-align:center; display:flex; flex-direction:column; gap:4px; color:#8a735a; padding:20px}
+#chat .chatempty b{font:700 1.05rem "Fredoka", sans-serif; color:#6b4329}
+#chat .quick{display:flex; gap:6px; overflow-x:auto; padding:6px 12px; scrollbar-width:none}
+#chat .quick::-webkit-scrollbar{display:none}
+#chat .quick button{flex:none; background:#fffaf0; color:#6b4329; border:2px solid #f1e2c6; border-radius:999px; padding:4px 11px; font:700 .8rem "Fredoka", sans-serif; box-shadow:none; white-space:nowrap}
+#chat .chatform{display:flex; gap:8px; padding:8px 12px 12px; border:0; background:#f8eedc}
+#chat .chatform input{flex:1; min-width:0; background:#fffaf0; color:#3a2617; border:2px solid #f1e2c6; border-radius:999px; padding:.6em 1em; font:400 .95rem "Nunito", sans-serif}
+#chat .chatform input::placeholder{color:#b29f86}
+#chat .chatform .send{width:44px; height:44px; padding:0; border-radius:50%; display:grid; place-items:center; background:#e9b44c; box-shadow:0 3px 0 #c48f2c}
+#chat .chatform .send svg{width:20px; height:20px; fill:#3a2617}
+
 @media (prefers-reduced-motion: reduce){ .card{transition:none} .waitdots i{animation:none} }
 @media (max-width:520px){ .hand .card.sel{transform:translateY(-8px)} .table{gap:14px} }
 </style>
@@ -506,10 +581,15 @@ body[data-screen="game"] .netbar{border-radius:14px}
 <div class="wrap" id="app"></div>
 <div class="toast" id="toast" hidden></div>
 <div id="chat" hidden>
-  <div id="chatBox" class="chatbox" hidden>
-    <div class="chathead"><strong>Chat de la mesa</strong><button class="ghost mini" id="chatClose">Cerrar</button></div>
+  <div id="chatBox" class="chatbox" hidden role="dialog" aria-label="Chat de la mesa">
+    <div class="chathead"><div><strong>Chat de la mesa</strong><span id="chatWho"></span></div><button class="chatx" id="chatClose" aria-label="Cerrar el chat">×</button></div>
     <div id="chatList" class="chatlist" aria-live="polite"></div>
-    <form id="chatForm" class="chatform"><input id="chatInput" maxlength="200" placeholder="Escribe un mensaje" autocomplete="off" aria-label="Mensaje"><button type="submit">Enviar</button></form>
+    <div class="quick" id="chatQuick">
+      <button type="button" data-q="¡Hola!">¡Hola!</button><button type="button" data-q="¡Bien jugado!">¡Bien jugado!</button><button type="button" data-q="Jajaja">Jajaja</button>
+      <button type="button" data-q="¡Vamos!">¡Vamos!</button><button type="button" data-q="Uy, qué mala suerte">Uy, qué mala suerte</button><button type="button" data-q="¡Revancha!">¡Revancha!</button>
+    </div>
+    <form id="chatForm" class="chatform"><input id="chatInput" maxlength="200" placeholder="Escribe un mensaje…" autocomplete="off" aria-label="Mensaje">
+      <button type="submit" class="send" aria-label="Enviar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 20.5 4l-4.2 16.2-5.1-5.3-4.2 3.1.6-5.6z"/></svg></button></form>
   </div>
   <button id="chatBtn" class="chatbtn">Chat</button>
 </div>
@@ -526,8 +606,8 @@ const SUITS = [
 ];
 const RK = r => r===11?"J":r===12?"Q":r===13?"K":String(r);
 const ROUNDS = 11, MAXP = 7;
-const maxP = g => g === "truco" ? 4 : 7;
-const GAME_NAME = {once:"Once Rondas", truco:"Truco"};
+const maxP = g => g === "truco" ? 4 : g === "ojo" ? 6 : 7;
+const GAME_NAME = {once:"Once Rondas", truco:"Truco", ojo:"Ojo de Gato"};
 const isWild = (c, wr) => !!c.j || c.r === wr;
 const cardVal = (c, wr) => c.j ? 50 : c.r === wr ? 20 : c.r;
 
@@ -610,7 +690,7 @@ try { S.name = localStorage.getItem("cv_name") || ""; } catch(e){}
 if (!S.pid){ S.pid = Math.random().toString(36).slice(2, 10); try{ sessionStorage.setItem("cv_pid", S.pid); }catch(e){} }
 const params = new URLSearchParams(location.search);
 const urlCode = (params.get("sala") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6);
-const urlGame = ["once", "truco"].includes(params.get("juego")) ? params.get("juego") : "";
+const urlGame = ["once", "truco", "ojo"].includes(params.get("juego")) ? params.get("juego") : "";
 if (urlCode){ S.code = urlCode; S.screen = "invite"; }
 
 const $ = s => document.querySelector(s);
@@ -655,17 +735,21 @@ function act(pi, a){
   if (!p) return "Jugador desconocido.";
   if (a.t === "start"){ if (pi !== 0 || G.phase !== "lobby") return;
     if (G.game === "truco"){ if (G.players.length !== 2 && G.players.length !== 4) return "El truco se juega de a 2 o de a 4."; trucoStart(); return; }
+    if (G.game === "ojo"){ if (G.players.length < 2) return "Hacen falta al menos 2 jugadores."; ojoStart(); return; }
     if (G.players.length < 2) return "Hacen falta al menos 2 jugadores."; startGame(); return; }
   if (a.t === "addBot"){ if (pi !== 0 || G.phase !== "lobby") return; if (G.players.length >= maxP(G.game)) return "La mesa está llena.";
     const used = new Set(G.players.map(x=>x.name)); const nm = BOT_NAMES.find(x=>!used.has(x)) || "Bot";
     G.players.push({pid:"bot-"+Math.random().toString(36).slice(2,8), name:nm, hand:[], total:0, rounds:[], online:true, bot:true}); return; }
   if (a.t === "kick"){ if (pi !== 0 || G.phase !== "lobby") return; const k = G.players.findIndex(x=>x.pid===a.pid); if (k > 0){ const c = S.conns.get(a.pid); G.players.splice(k,1); if (c) { try{ c.send({t:"kicked"}); }catch(e){} } } return; }
-  if (a.t === "next"){ if (pi !== 0 || G.phase !== "roundEnd") return; startRound(); return; }
+  if (a.t === "next"){ if (pi !== 0 || G.phase !== "roundEnd") return; if (G.game === "ojo") ojoDeal(); else startRound(); return; }
+  if (a.t === "setMode"){ if (pi !== 0 || G.phase !== "lobby") return; G.mode = a.mode === "100" ? "100" : "once"; return; }
   if (a.t === "again"){ if (pi !== 0 || G.phase !== "gameOver") return; G.phase = "lobby"; G.players.forEach(x=>{x.hand=[];}); return; }
   if (a.t === "autoplay"){ if (pi !== 0) return; const k = G.players.findIndex(x=>x.pid===a.pid);
     if (G.game === "truco"){ if (G.phase === "play" && tActor() === k) tBot(k); return; }
+    if (G.game === "ojo"){ if (G.phase === "play" && G.o.turn === k) oBot(k); return; }
     if (k === G.turn && (G.phase==="draw"||G.phase==="discard")) botMove(k); return; }
   if (G.game === "truco") return trucoAct(pi, a);
+  if (G.game === "ojo") return ojoAct(pi, a);
   if (G.turn !== pi) return "No es tu turno.";
   if (a.t === "drawDeck"){ if (G.phase !== "draw") return; drawFromDeck(p); G.phase = "discard"; addLog(`${p.name} robó del mazo.`); return; }
   if (a.t === "drawDiscard"){ if (G.phase !== "draw" || !G.discard.length) return; const c = G.discard.pop(); p.hand.push(c); G.lastDraw[p.pid] = c.id; G.phase = "discard"; addLog(`${p.name} tomó ${cardName(c)} del descarte.`); return; }
@@ -724,6 +808,13 @@ function botMove(pi){
 let botTimer = null;
 function scheduleBots(){
   clearTimeout(botTimer);
+  if (G && G.game === "ojo"){
+    if (G.phase !== "play") return;
+    const O = G.o, t = O.turn, p = G.players[t];
+    if (p && p.bot){ botTimer = setTimeout(() => { if (G && G.phase === "play" && G.o.turn === t){ oBot(t); hostSync(); } }, 1100); return; }
+    if (oBotSnap()) botTimer = setTimeout(() => { if (G && G.phase === "play"){ const s = oBotSnap(); if (s && Math.random() < .85){ ojoAct(s.p, {t:"snap", slot:s.slot}); hostSync(); } } }, 1600);
+    return;
+  }
   if (G && G.game === "truco"){
     if (G.phase === "handEnd"){ botTimer = setTimeout(() => { if (G.phase === "handEnd"){ tDeal(); hostSync(); } }, 3800); return; }
     if (G.phase !== "play") return;
@@ -738,6 +829,8 @@ function scheduleBots(){
 }
 
 function viewFor(pi){
+  if (G.game === "ojo") return Object.assign({game:"ojo", phase:G.phase, me:pi, code:S.code, log:G.log, chat:G.chat, mode:G.mode || "once",
+    players:G.players.map(p => ({name:p.name, pid:p.pid, online:p.online, bot:p.bot}))}, ojoView(pi));
   if (G.game === "truco") return Object.assign({game:"truco", phase:G.phase, me:pi, code:S.code, log:G.log, chat:G.chat,
     players:G.players.map(p => ({name:p.name, pid:p.pid, online:p.online, bot:p.bot}))}, trucoView(pi));
   const me = G.players[pi];
@@ -786,6 +879,212 @@ function hostHandle(conn, msg){
     else { p.left = true; p.bot = true; p.online = true; addLog(`${p.name} salió de la partida; un bot juega en su lugar.`); }
     hostSync(); return;
   }
+}
+
+/* ===================== Ojo de Gato (juego de memoria con baraja de 52 cartas) ===================== */
+const PS = [
+  {g:"♠︎", n:"picas", red:false}, {g:"♥︎", n:"corazones", red:true},
+  {g:"♦︎", n:"diamantes", red:true}, {g:"♣︎", n:"tréboles", red:false},
+];
+const PR = r => r === 1 ? "A" : r === 11 ? "J" : r === 12 ? "Q" : r === 13 ? "K" : String(r);
+const oVal = c => c.r === 13 && PS[c.s].red ? 0 : c.r;
+const oPower = c => c.r === 7 || c.r === 8 ? "peekOwn" : c.r === 9 || c.r === 10 ? "peekOther" : c.r === 11 || c.r === 12 ? "swap" : null;
+const O_POWER = {peekOwn:"espiar una carta tuya", peekOther:"espiar una carta de otra persona", swap:"intercambiar una carta tuya con una de otra persona"};
+const oName = c => `${PR(c.r)}${PS[c.s].g}`;
+function oDeck(){
+  const d = []; let id = 0;
+  for (let s = 0; s < 4; s++) for (let r = 1; r <= 13; r++) d.push({id:id++, s, r});
+  for (let i = d.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [d[i], d[j]] = [d[j], d[i]]; }
+  return d;
+}
+function oDraw(){
+  const O = G.o;
+  if (!O.deck.length){
+    const top = O.discard.pop(); O.deck = O.discard; O.discard = [top];
+    for (let i = O.deck.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [O.deck[i], O.deck[j]] = [O.deck[j], O.deck[i]]; }
+    addLog("Se rebarajó el descarte.");
+  }
+  return O.deck.pop();
+}
+function ojoStart(){
+  const N = G.players.length;
+  G.o = {totals: G.players.map(() => 0), hand: 0, dealer: N - 1, mode: G.mode === "100" ? "100" : "once", winner: null};
+  G.log = []; ojoDeal();
+}
+function ojoDeal(){
+  const O = G.o, N = G.players.length;
+  O.hand++; O.dealer = (O.dealer + 1) % N; O.deck = oDeck();
+  O.slots = []; O.mem = []; O.init = []; O.acked = [];
+  for (let p = 0; p < N; p++){
+    O.slots[p] = [0, 1, 2, 3].map(() => O.deck.pop());
+    O.init[p] = [O.slots[p][2], O.slots[p][3]];
+    O.mem[p] = {2: O.slots[p][2], 3: O.slots[p][3]};      // lo que cada persona sabe de sus cartas (lo usan los bots)
+    O.acked[p] = G.players[p].bot;
+  }
+  O.discard = [O.deck.pop()];
+  O.turn = (O.dealer + 1) % N; O.step = "start"; O.drawn = null; O.from = null; O.power = null;
+  O.caller = null; O.lastLeft = 0; O.turns = 0; O.reveal = {}; O.revealN = 0; O.say = {}; O.last = null;
+  G.phase = "play";
+  addLog(`Mano ${O.hand}: cada persona mira sus 2 cartas de abajo. Empieza ${G.players[O.turn].name}.`);
+}
+const oNext = p => (p + 1) % G.players.length;
+function oAvail(pi){
+  const O = G.o; if (!O || G.phase !== "play") return [];
+  const out = [];
+  if (pi !== O.caller && O.discard.length && O.slots[pi].some(Boolean)) out.push("snap");
+  if (O.turn !== pi) return out;
+  if (O.step === "start"){
+    out.push("drawDeck");
+    if (O.discard.length) out.push("takeDiscard");
+    if (O.caller === null && O.turns >= G.players.length) out.push("miau");
+  } else if (O.step === "drawn"){ out.push("swapDrawn", "discardDrawn"); }
+  else if (O.step === "took"){ out.push("swapDrawn"); }
+  else if (O.step === "power"){ out.push(O.power, "skipPower"); }
+  return out;
+}
+function oEndTurn(){
+  const O = G.o;
+  O.step = "start"; O.power = null; O.drawn = null; O.from = null; O.turns++;
+  if (O.caller !== null){ O.lastLeft--; if (O.lastLeft <= 0){ oEndRound(); return; } }
+  O.turn = oNext(O.turn);
+}
+function oEndRound(){
+  const O = G.o, N = G.players.length;
+  const sums = O.slots.map(arr => arr.reduce((s, c) => s + (c ? oVal(c) : 0), 0));
+  const pts = sums.slice(); let callerOk = null;
+  if (O.caller !== null){
+    const low = Math.min(...sums);
+    callerOk = sums[O.caller] <= low;
+    pts[O.caller] = callerOk ? 0 : sums[O.caller] + 10;
+  }
+  pts.forEach((v, p) => { O.totals[p] += v; });
+  O.last = {sums, pts, caller: O.caller, callerOk, slots: O.slots.map(a => a.slice())};
+  if (O.caller !== null) addLog(callerOk ? `${G.players[O.caller].name} acertó con su ¡Miau!: 0 puntos.` : `${G.players[O.caller].name} gritó ¡Miau! pero no tenía la menor suma: +10.`);
+  const over = O.mode === "once" || O.totals.some(t => t >= 100);
+  if (over){
+    const ref = O.mode === "once" ? pts : O.totals;
+    const best = Math.min(...ref); O.winner = ref.findIndex(v => v === best);
+    G.phase = "gameOver"; addLog(`¡Gana ${G.players[O.winner].name}!`);
+  } else G.phase = "roundEnd";
+}
+function ojoAct(pi, a){
+  const O = G.o, av = oAvail(pi), me = O.slots[pi], name = G.players[pi].name;
+  const okSlot = s => Number.isInteger(s) && s >= 0 && s < me.length && me[s];
+  if (a.t === "ack"){ O.acked[pi] = true; return; }
+  if (a.t === "snap"){
+    if (!av.includes("snap")) return "Ahora no puedes tirar una carta.";
+    if (!okSlot(a.slot)) return "Esa carta no existe.";
+    const c = me[a.slot], top = O.discard[O.discard.length - 1];
+    if (c.r === top.r){
+      me[a.slot] = null; O.discard.push(c); delete O.mem[pi][a.slot];
+      O.say[pi] = "¡Zas!"; addLog(`¡${name} tiró el ${oName(c)} encima! Le queda una carta menos.`);
+    } else {
+      const extra = oDraw(); me.push(extra);
+      O.say[pi] = "¡Uy!"; addLog(`${name} se equivocó: era el ${oName(c)}. Se lleva una carta más.`);
+    }
+    return;
+  }
+  if (O.turn !== pi) return "No es tu turno.";
+  if (a.t === "drawDeck"){ if (!av.includes("drawDeck")) return; O.drawn = oDraw(); O.from = "deck"; O.step = "drawn"; delete O.say[pi]; addLog(`${name} robó del mazo.`); return; }
+  if (a.t === "takeDiscard"){ if (!av.includes("takeDiscard")) return; O.drawn = O.discard.pop(); O.from = "discard"; O.step = "took"; delete O.say[pi]; addLog(`${name} tomó el ${oName(O.drawn)} del descarte.`); return; }
+  if (a.t === "miau"){
+    if (!av.includes("miau")) return "Todavía no puedes gritar ¡Miau!";
+    O.caller = pi; O.say[pi] = "¡Miau!"; O.lastLeft = G.players.length - 1;
+    addLog(`¡${name} gritó ¡Miau! Los demás juegan una última vez.`);
+    O.turns++; O.turn = oNext(O.turn); return;
+  }
+  if (a.t === "swapDrawn"){
+    if (!av.includes("swapDrawn")) return;
+    if (!okSlot(a.slot)) return "Elige una de tus cartas.";
+    const old = me[a.slot]; me[a.slot] = O.drawn; O.mem[pi][a.slot] = O.drawn; O.discard.push(old);
+    addLog(`${name} cambió una carta y descartó el ${oName(old)}.`); oEndTurn(); return;
+  }
+  if (a.t === "discardDrawn"){
+    if (!av.includes("discardDrawn")) return;
+    const c = O.drawn; O.discard.push(c); O.drawn = null; addLog(`${name} descartó el ${oName(c)}.`);
+    const pw = oPower(c);
+    if (pw){ O.step = "power"; O.power = pw; } else oEndTurn();
+    return;
+  }
+  if (a.t === "skipPower"){ if (!av.includes("skipPower")) return; oEndTurn(); return; }
+  if (a.t === "peekOwn"){
+    if (!av.includes("peekOwn") || !okSlot(a.slot)) return "Elige una de tus cartas.";
+    O.reveal[pi] = {owner: pi, slot: a.slot, card: me[a.slot], n: ++O.revealN}; O.mem[pi][a.slot] = me[a.slot];
+    addLog(`${name} espió una de sus cartas.`); oEndTurn(); return;
+  }
+  if (a.t === "peekOther"){
+    const p = a.p, ts = O.slots[p];
+    if (!av.includes("peekOther") || p === pi || !ts || !ts[a.slot]) return "Elige una carta de otra persona.";
+    O.reveal[pi] = {owner: p, slot: a.slot, card: ts[a.slot], n: ++O.revealN};
+    addLog(`${name} espió una carta de ${G.players[p].name}.`); oEndTurn(); return;
+  }
+  if (a.t === "swap"){
+    const p = a.p, ts = O.slots[p];
+    if (!av.includes("swap") || p === pi || p === O.caller || !ts || !ts[a.pslot] || !okSlot(a.slot)) return "Elige una carta tuya y una de otra persona (no de quien gritó ¡Miau!).";
+    [me[a.slot], ts[a.pslot]] = [ts[a.pslot], me[a.slot]];
+    delete O.mem[pi][a.slot]; delete O.mem[p][a.pslot];
+    addLog(`${name} intercambió una carta con ${G.players[p].name}.`); oEndTurn(); return;
+  }
+}
+
+/* Bots: recuerdan lo que vieron, cambian sus cartas altas por bajas y gritan ¡Miau! cuando creen ir ganando. */
+function oKnown(p){
+  const O = G.o, out = [];
+  O.slots[p].forEach((c, s) => { const m = O.mem[p][s]; if (c && m && m.id === c.id) out.push({s, v: oVal(c), c}); });
+  return out;
+}
+function oBotSnapFor(p){
+  const O = G.o; if (G.phase !== "play" || p === O.caller || !O.discard.length) return null;
+  const top = O.discard[O.discard.length - 1];
+  const k = oKnown(p).find(x => x.c.r === top.r);
+  return k ? {p, slot: k.s} : null;
+}
+function oBotSnap(){
+  for (let p = 0; p < G.players.length; p++) if (G.players[p].bot){ const s = oBotSnapFor(p); if (s) return s; }
+  return null;
+}
+function oBot(pi){
+  const O = G.o, N = G.players.length;
+  const sn = oBotSnapFor(pi); if (sn && Math.random() < .85){ ojoAct(pi, {t:"snap", slot: sn.slot}); }
+  const av = oAvail(pi); if (!av.length || O.turn !== pi) return;
+  const my = O.slots[pi], known = oKnown(pi);
+  const unknown = my.map((c, s) => c && !known.some(k => k.s === s) ? s : -1).filter(s => s >= 0);
+  const worst = known.slice().sort((a, b) => b.v - a.v)[0];
+  const est = known.reduce((s, k) => s + k.v, 0) + unknown.length * 6;
+  if (O.step === "start"){
+    if (av.includes("miau") && est <= (unknown.length ? 7 : 10)) return ojoAct(pi, {t:"miau"});
+    const top = O.discard[O.discard.length - 1], tv = top ? oVal(top) : 99;
+    if (top && tv <= 3 && ((worst && worst.v > tv + 1) || unknown.length)) return ojoAct(pi, {t:"takeDiscard"});
+    return ojoAct(pi, {t:"drawDeck"});
+  }
+  if (O.step === "drawn" || O.step === "took"){
+    const dv = oVal(O.drawn);
+    let slot = null;
+    if (worst && worst.v > dv) slot = worst.s;
+    else if (unknown.length && dv <= 5) slot = unknown[0];
+    else if (O.step === "took") slot = worst ? worst.s : unknown[0];
+    if (slot !== null && slot !== undefined) return ojoAct(pi, {t:"swapDrawn", slot});
+    return ojoAct(pi, {t:"discardDrawn"});
+  }
+  if (O.step === "power"){
+    if (O.power === "peekOwn" && unknown.length) return ojoAct(pi, {t:"peekOwn", slot: unknown[0]});
+    const others = [];
+    O.slots.forEach((arr, p) => { if (p !== pi && p !== O.caller) arr.forEach((c, s) => { if (c) others.push({p, s}); }); });
+    if (O.power === "peekOther" && others.length){ const o = others[Math.floor(Math.random() * others.length)]; return ojoAct(pi, {t:"peekOther", p: o.p, slot: o.s}); }
+    if (O.power === "swap" && worst && worst.v >= 8 && others.length){ const o = others[Math.floor(Math.random() * others.length)]; return ojoAct(pi, {t:"swap", slot: worst.s, p: o.p, pslot: o.s}); }
+    return ojoAct(pi, {t:"skipPower"});
+  }
+}
+function ojoView(pi){
+  const O = G.o; if (!O || !O.slots) return {or: null};
+  const top = O.discard[O.discard.length - 1] || null;
+  return {or: {
+    hand: O.hand, mode: O.mode, totals: O.totals, turn: O.turn, step: O.step, power: O.power, caller: O.caller,
+    top, deckCount: O.deck.length, slots: O.slots.map(a => a.map(c => c ? 1 : 0)),
+    drawn: O.turn === pi ? O.drawn : null, from: O.turn === pi ? O.from : null,
+    reveal: O.reveal[pi] || null, initial: O.acked[pi] ? null : O.init[pi],
+    avail: oAvail(pi), say: O.say, last: O.last, winner: O.winner, lastLeft: O.lastLeft, dealer: O.dealer,
+  }};
 }
 
 /* ===================== Truco argentino ===================== */
@@ -1089,7 +1388,7 @@ function createRoom(game){
 function playOffline(game){
   S.isHost = true; S.offline = true; S.code = ""; S.busy = false;
   hostInit(game);
-  const bots = game === "truco" ? 1 : 2;
+  const bots = game === "truco" ? 1 : 2;  // Ojo de Gato y Once Rondas: 2 bots
   for (let k = 0; k < bots; k++) act(0, {t:"addBot"});
   S.screen = "game"; hostSync(); keepAwake();
 }
@@ -1187,13 +1486,21 @@ function updateChat(){
   const list = v.chat, meName = v.players[v.me] ? v.players[v.me].name : "";
   if (S.chatOpen) S.chatSeen = list.length;
   const unread = Math.max(0, list.length - (S.chatSeen || 0));
-  $("#chatBtn").innerHTML = `Chat${unread ? `<span class="badge">${unread}</span>` : ""}`;
+  $("#chatBtn").innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H10l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg>Chat${unread ? `<span class="badge">${unread}</span>` : ""}`;
   $("#chatBox").hidden = !S.chatOpen;
+  const online = v.players.filter(p => p.online && !p.bot).length;
+  $("#chatWho").textContent = `${online} ${online === 1 ? "persona conectada" : "personas conectadas"}`;
   const box = $("#chatList");
   if (box.dataset.n !== String(list.length) || box.dataset.open !== String(S.chatOpen)){
     const last = list[list.length - 1];
     if (!S.chatOpen && last && Number(box.dataset.n || 0) < list.length && box.dataset.n !== undefined && last.n !== meName) toast(`${last.n}: ${last.t}`);
-    box.innerHTML = list.length ? list.map(m => `<p class="${m.n === meName ? "mine" : ""}"><b>${esc(m.n)}</b>${esc(m.t)}</p>`).join("") : `<p class="muted">Escribe algo para saludar a la mesa.</p>`;
+    const color = n => { const i = v.players.findIndex(p => p.name === n); return SEAT_COLORS[(i < 0 ? 0 : i) % SEAT_COLORS.length]; };
+    box.innerHTML = list.length ? list.map((m, i) => {
+      const mine = m.n === meName, cont = i > 0 && list[i - 1].n === m.n;
+      return `<div class="msg ${mine ? "mine" : ""} ${cont ? "cont" : ""}">
+        ${mine ? "" : `<span class="mav" style="background:${color(m.n)}">${cont ? "" : esc((m.n || "?").trim().charAt(0).toUpperCase())}</span>`}
+        <div class="mb">${!mine && !cont ? `<b style="color:${color(m.n)}">${esc(m.n)}</b>` : ""}<span>${esc(m.t)}</span></div></div>`;
+    }).join("") : `<div class="chatempty"><b>Todavía no hay mensajes</b><span>Saluda a la mesa o toca una frase rápida.</span></div>`;
     box.dataset.n = String(list.length); box.dataset.open = String(S.chatOpen);
     box.scrollTop = box.scrollHeight;
   }
@@ -1423,9 +1730,11 @@ function installSteps(){
 const GAME_INFO = {
   once:  {sub:"El comodín cambia cada ronda", chips:["2 a 7", "40 min"], art:"g1"},
   truco: {sub:"Envido, truco y vale cuatro", chips:["1 vs 1", "parejas", "a 30"], art:"g2"},
+  ojo:   {sub:"Memoria, espías y ¡Miau!", chips:["2 a 6", "15 min"], art:"g3"},
 };
 const SEAT_COLORS = ["#c8574c", "#4f86b8", "#3c7a57", "#b07a2a", "#7b4fa3", "#2a8a8a", "#a8456e"];
 function gameArt(game, w){
+  if (game === "ojo") return `<div class="card back"></div>` + pCardHTML({s:1, r:13}) + `<div class="card back"></div>`;
   return game === "truco"
     ? tCardHTML({s:0, r:1}) + tCardHTML({s:1, r:1}) + tCardHTML({s:2, r:7})
     : cardHTML({s:0, r:7}, 9) + cardHTML({j:true}, 9) + cardHTML({s:1, r:9}, 9);
@@ -1441,9 +1750,10 @@ function sheetHTML(){
   } else if (sh.type === "offline"){
     body = `<h3>Sin conexión</h3><p class="sub">Juegas contra los bots, aunque no tengas internet.</p>
       <button class="opt o1" data-off="once"><span class="ic">★</span><span><b>Once Rondas</b><span>Tú y 2 bots (puedes añadir más)</span></span></button>
-      <button class="opt o2" data-off="truco"><span class="ic">♣</span><span><b>Truco</b><span>Mano a mano contra un bot, o en parejas</span></span></button>`;
+      <button class="opt o2" data-off="truco"><span class="ic">♣</span><span><b>Truco</b><span>Mano a mano contra un bot, o en parejas</span></span></button>
+      <button class="opt o3" data-off="ojo"><span class="ic">◉</span><span><b>Ojo de Gato</b><span>Tú y 2 bots, a ver quién tiene mejor memoria</span></span></button>`;
   } else if (sh.type === "rules"){
-    body = `<h3>Reglas</h3><div class="rules">${sh.game === "truco" ? trucoRules : sh.game === "once" ? rulesHTML : rulesHTML + trucoRules}</div>`;
+    body = `<h3>Reglas</h3><div class="rules">${sh.game === "truco" ? trucoRules : sh.game === "once" ? rulesHTML : sh.game === "ojo" ? ojoRules : rulesHTML + trucoRules + ojoRules}</div>`;
   } else if (sh.type === "install"){
     body = `<h3>Tenerla como app</h3><p class="sub">Se abre como una app, con su icono, y sin internet puedes jugar contra los bots.</p>
       ${isStandalone() ? `<p class="okmsg">Ya la estás usando como app.</p>` : installEvt ? `<button class="bigbtn" id="install">Instalar La Sobremesa</button>` : `<div class="steps-box">${installSteps()}</div>`}`;
@@ -1452,7 +1762,7 @@ function sheetHTML(){
 }
 function renderHome(){
   const named = !!S.name && !S.editName;
-  const games = ["once", "truco"].map(g => `<div class="game">
+  const games = ["once", "truco", "ojo"].map(g => `<div class="game">
       <div class="art ${GAME_INFO[g].art}"><div class="mini">${gameArt(g)}</div></div>
       <div class="gtxt"><b>${GAME_NAME[g]}</b><span>${GAME_INFO[g].sub}</span><div class="chips">${GAME_INFO[g].chips.map(c => `<i>${c}</i>`).join("")}</div></div>
       <button class="play" data-play="${g}">Jugar</button></div>`).join("");
@@ -1479,7 +1789,7 @@ function renderLobby(v){
   const link = roomLink(v.code, v.game), shareable = location.protocol.startsWith("http");
   const wait = truco
     ? (n === 1 ? "Esperando a alguien más. Con 2 juegan mano a mano; con 4, en parejas." : n === 2 ? "Ya pueden jugar mano a mano, o esperar a 2 más para jugar en parejas." : n === 3 ? "Falta 1 persona para jugar en parejas (o añade un bot)." : "¡Mesa completa! Parejas: 1° y 3° contra 2° y 4°.")
-    : (n === 1 ? "Esperando a que alguien entre con el enlace." : `Ya son ${n}. Pueden empezar o esperar a más (hasta 7).`);
+    : (n === 1 ? "Esperando a que alguien entre con el enlace." : `Ya son ${n}. Pueden empezar o esperar a más (hasta ${mp}).`);
   const shown = Math.min(mp, Math.max(4, n + 1));
   const seats = Array.from({length: shown}, (_, i) => {
     const p = v.players[i];
@@ -1498,9 +1808,131 @@ function renderLobby(v){
     <div class="seats">${seats}</div>
     <div class="wait">${n === 1 && v.code ? `<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>` : ""}<span>${host ? wait : "Esperando a que quien creó la mesa la empiece."}</span></div>
     ${S.isHost && S.net === "retry" ? `<p class="netwarn">Reconectando la mesa…</p>` : ""}
+    ${v.game === "ojo" ? `<div class="modes"><span class="tip">¿Hasta cuándo?</span>${host
+        ? `<button class="chipm ${v.mode !== "100" ? "on" : ""}" data-mode-o="once">Una mano</button><button class="chipm ${v.mode === "100" ? "on" : ""}" data-mode-o="100">A 100 puntos</button>`
+        : `<b>${v.mode === "100" ? "A 100 puntos" : "Una mano"}</b>`}</div>` : ""}
     ${host ? `<div class="startbar"><button class="bot" id="bot" ${n >= mp ? "disabled" : ""}>+ Bot</button><button class="go" id="start" ${ok ? "" : "disabled"}>Empezar</button></div>` : ""}
-    <div class="rules">${truco ? trucoRules : rulesHTML}</div>
+    <div class="rules">${truco ? trucoRules : v.game === "ojo" ? ojoRules : rulesHTML}</div>
   </div>`;
+}
+
+/* ===================== Ojo de Gato: interfaz ===================== */
+function pCardHTML(c, extra = "", attrs = ""){
+  const s = PS[c.s], zero = c.r === 13 && s.red;
+  return `<div class="card pcard ${extra}" ${attrs} style="--c:${s.red ? "#a8241c" : "#2b1a0c"}" aria-label="${PR(c.r)} de ${s.n}${zero ? ", vale 0" : ""}"><span class="rk">${PR(c.r)}</span><span class="rk2">${PR(c.r)}</span><span class="big">${s.g}</span>${zero ? `<span class="zero">vale 0</span>` : ""}</div>`;
+}
+const ojoRules = `<details><summary>Cómo se juega Ojo de Gato</summary><ul>
+  <li>Baraja francesa de 52 cartas. Cada persona recibe 4 cartas boca abajo. Al empezar miras solo tus 2 cartas de abajo: ¡recuérdalas!</li>
+  <li>Objetivo: que tus cartas sumen lo menos posible. A vale 1, los números su valor, J 11, Q 12, K negro 13 y <strong>K rojo 0</strong>.</li>
+  <li>En tu turno robas del mazo (solo tú la ves) y eliges: cambiarla por una de tus cartas, o descartarla. También puedes tomar la carta del descarte, pero entonces tienes que cambiarla por una tuya.</li>
+  <li><strong>Poderes</strong> al descartar lo que robaste: 7 u 8, espías una carta tuya; 9 o 10, espías una carta de otra persona; J o Q, intercambias una carta tuya con una de otra persona, sin mirar.</li>
+  <li><strong>Tirar encima:</strong> en cualquier momento, si te acuerdas de que tienes una carta igual (mismo número) a la del descarte, tírala encima y te quedas con una menos. Si te equivocas, te llevas una carta más.</li>
+  <li>Al empezar tu turno, cuando creas que tienes la menor suma, grita <strong>¡Miau!</strong>. Los demás juegan una última vez y tus cartas quedan cerradas.</li>
+  <li>Al final se dan vuelta todas. Si quien gritó ¡Miau! tiene la menor suma (o empata), suma 0; si no, suma lo suyo más 10. Los demás suman sus cartas.</li>
+  <li>Se juega a una mano o a 100 puntos: cuando alguien llega a 100, gana quien tenga menos.</li>
+</ul></details>`;
+
+function renderOjo(v){
+  const o = v.or, me = v.me, N = v.players.length;
+  if (!o) return "";
+  const pname = i => esc(v.players[i].name);
+  const myTurn = o.turn === me && v.phase === "play";
+  const step = myTurn ? o.step : null;
+  if (!(step === "power" && o.power === "swap")) S.oSwapOwn = null;
+  if (!o.avail.includes("snap")) S.snapMode = false;
+  /* Revelar por unos segundos lo que espiaste */
+  const rev = o.reveal;
+  if (rev && rev.n !== S.revN){ S.revN = rev.n; S.revUntil = Date.now() + 3500; setTimeout(render, 3600); }
+  const showRev = rev && Date.now() < (S.revUntil || 0);
+  const revealed = (p, s) => showRev && rev.owner === p && rev.slot === s ? rev.card : null;
+  const final = v.phase !== "play" && o.last ? o.last.slots : null;
+  const wantOwn = step === "drawn" || step === "took" || (step === "power" && (o.power === "peekOwn" || (o.power === "swap" && S.oSwapOwn == null))) || S.snapMode;
+  const wantOther = step === "power" && (o.power === "peekOther" || (o.power === "swap" && S.oSwapOwn != null));
+  const slotHTML = (p, s, has, mine) => {
+    if (!has) return `<div class="oslot empty" aria-hidden="true"></div>`;
+    const face = final ? final[p][s] : revealed(p, s);
+    const click = mine ? wantOwn : (wantOther && !(o.power === "swap" && p === o.caller));
+    const chosen = mine && S.oSwapOwn === s;
+    const attrs = click ? (mine ? `data-own="${s}" role="button" tabindex="0"` : `data-op="${p}" data-os="${s}" role="button" tabindex="0"`) : "";
+    const cls = `${click ? "pick" : ""} ${chosen ? "sel" : ""} ${face && !final ? "peek" : ""}`;
+    return face ? pCardHTML(face, cls, attrs) : `<div class="card back ${cls}" ${attrs} aria-label="Carta boca abajo"></div>`;
+  };
+  const board = (p, mine) => `<div class="oboard ${mine ? "mine" : ""}">${o.slots[p].map((has, s) => slotHTML(p, s, has, mine)).join("")}</div>`;
+  const others = []; for (let k = 1; k < N; k++) others.push((me + k) % N);
+  const opp = others.map(p => `<div class="oseat ${p === o.turn && v.phase === "play" ? "turn" : ""} ${p === o.caller ? "locked" : ""}">
+      <span class="nm">${pname(p)}${p === o.caller ? " · cerrado" : ""}</span>
+      ${board(p, false)}
+      ${o.say[p] ? `<span class="bub">${esc(o.say[p])}</span>` : ""}
+    </div>`).join("");
+  const top = o.top;
+  const canDeck = o.avail.includes("drawDeck"), canDisc = o.avail.includes("takeDiscard");
+  const drawnCard = step === "drawn" || step === "took" ? o.drawn : null;
+  let status = "", help = "";
+  if (v.phase === "play"){
+    if (!myTurn) status = o.caller !== null ? `¡${pname(o.caller)} gritó Miau! Última vuelta · turno de ${pname(o.turn)}` : `Turno de ${pname(o.turn)}`;
+    else if (step === "start") status = o.caller !== null ? "¡Última vuelta! Roba o toma del descarte" : "Tu turno: roba del mazo, toma el descarte o grita ¡Miau!";
+    else if (step === "drawn") { status = "Robaste esta carta"; help = oPower(o.drawn) ? `Toca una de tus cartas para cambiarla, o descártala para ${O_POWER[oPower(o.drawn)]}.` : "Toca una de tus cartas para cambiarla, o descártala."; }
+    else if (step === "took") { status = "Tomaste esta carta"; help = "Toca la carta tuya que quieres cambiar por ella."; }
+    else if (step === "power"){
+      status = o.power === "peekOwn" ? "Toca una de tus cartas para espiarla" : o.power === "peekOther" ? "Toca una carta de otra persona para espiarla"
+        : S.oSwapOwn == null ? "Intercambio: primero toca una carta tuya" : "Ahora toca la carta de otra persona por la que la cambias";
+    }
+    if (S.snapMode) status = `Toca la carta tuya que crees que es un ${top ? PR(top.r) : ""}`;
+  }
+  const btns = [];
+  if (step === "start" && o.avail.includes("miau")) btns.push(`<button class="miau" id="oMiau">¡Miau!</button>`);
+  if (step === "drawn") btns.push(`<button class="ghost" id="oDiscard">Descartar${oPower(o.drawn) ? ` y ${O_POWER[oPower(o.drawn)].split(" ")[0]}` : ""}</button>`);
+  if (step === "power") btns.push(`<button class="ghost" id="oSkip">Saltar el poder</button>`);
+  const snapBtn = o.avail.includes("snap") && top ? `<button class="${S.snapMode ? "warn" : "snapbtn"}" id="oSnap">${S.snapMode ? "Cancelar" : `Tirar encima un ${PR(top.r)}`}</button>` : "";
+  const chips = v.players.map((p, i) => `<div class="pchip ${i === o.turn && v.phase === "play" ? "turn" : ""} ${!p.online ? "off" : ""}">
+      <span class="nm">${esc(p.name)}${i === me ? ' <span class="muted">(tú)</span>' : ""}${i === o.caller ? '<span class="tag">¡Miau!</span>' : ""}</span>
+      <span class="st">${o.mode === "100" ? `${o.totals[i]} pts · ` : ""}${o.slots[i].filter(Boolean).length} cartas</span>
+      ${S.isHost && !p.online && !p.bot && i === o.turn ? `<button class="ghost mini" data-auto="${esc(p.pid)}">Jugar por esta persona</button>` : ""}
+    </div>`).join("");
+  /* Cartas iniciales: solo tú las ves, hasta que digas que ya te acuerdas */
+  const initial = o.initial && v.phase === "play" ? `<div class="overlay" role="dialog" aria-modal="true"><div class="panel opeek">
+      <span class="label">Mano ${o.hand}</span><h2>Mira tus 2 cartas de abajo</h2>
+      <p class="muted">Recuérdalas bien: después quedan boca abajo.</p>
+      <div class="opeekcards">${o.initial.map(c => pCardHTML(c)).join("")}</div>
+      <button class="bigbtn" id="oAck">Ya me acuerdo</button></div></div>` : "";
+  const end = v.phase === "roundEnd" || v.phase === "gameOver" ? (() => {
+    const L = o.last, over = v.phase === "gameOver";
+    const rows = v.players.map((p, i) => `<div class="oend ${i === L.caller ? "caller" : ""}">
+        <div class="who"><strong>${esc(p.name)}</strong><span class="muted">suma ${L.sums[i]}${i === L.caller ? (L.callerOk ? " · ¡Miau! acertado: 0" : " · ¡Miau! fallado: +10") : ""}</span><b>+${L.pts[i]}</b></div>
+        <div class="mini">${L.slots[i].filter(Boolean).map(c => pCardHTML(c)).join("") || `<span class="muted small">sin cartas</span>`}</div></div>`).join("");
+    const ref = o.mode === "once" ? L.pts : o.totals;
+    return `<div class="overlay" role="dialog" aria-modal="true"><div class="panel">
+      <span class="label">${over ? "Fin de la partida" : `Fin de la mano ${o.hand}`}</span>
+      <h2>${over ? `¡Gana ${pname(o.winner)}!` : "Así quedaron las cartas"}</h2>
+      ${rows}
+      ${o.mode === "100" ? `<p class="muted">Total: ${v.players.map((p, i) => `${esc(p.name)} ${o.totals[i]}`).join(" · ")}</p>` : ""}
+      <div class="row">${S.isHost ? (over ? `<button id="again">Jugar otra vez</button>` : `<button id="next">Siguiente mano</button>`) : `<p class="muted">Esperando a quien creó la sala…</p>`}${over ? `<button class="ghost" id="leaveNow">Volver al inicio</button>` : ""}</div>
+    </div></div>`;
+  })() : "";
+  return `<div class="topbar">
+      <div class="round"><span class="label">Ojo de Gato</span><span class="wildchip">${o.mode === "100" ? `A 100 · mano ${o.hand}` : "Una mano"}</span></div>
+      <span class="row"><span class="muted">${v.code ? `Sala ${esc(v.code)}` : "Sin conexión"}</span>${leaveBtn()}</span>
+    </div>
+    <div class="players">${chips}</div>
+    <div class="otable">
+      <div class="oopps">${opp}</div>
+      <div class="ocenter">
+        <button class="pile ${canDeck ? "can" : ""}" id="oDeck" ${canDeck ? "" : "disabled"} aria-label="Robar del mazo"><div class="card back"></div><span class="label">Mazo · ${o.deckCount}</span></button>
+        <button class="pile ${canDisc ? "can" : ""}" id="oDisc" ${canDisc ? "" : "disabled"} aria-label="Tomar del descarte">${top ? pCardHTML(top) : `<div class="empty"></div>`}<span class="label">Descarte</span></button>
+        ${drawnCard ? `<div class="odrawn">${pCardHTML(drawnCard)}<span class="label">${step === "took" ? "Tomaste" : "Robaste"}</span></div>` : ""}
+      </div>
+    </div>
+    <p class="status" aria-live="polite">${status}</p>
+    ${help ? `<p class="ohelp">${help}</p>` : ""}
+    ${btns.length ? `<div class="calls">${btns.join("")}</div>` : ""}
+    <section class="panel omine ${o.caller === me ? "locked" : ""}">
+      <div class="handbar"><span class="label">Tus cartas${o.caller === me ? " · cerradas" : ""}</span>${snapBtn}</div>
+      ${board(me, true)}
+      ${o.say[me] ? `<p class="mysay"><span class="bub">${esc(o.say[me])}</span></p>` : ""}
+      <p class="draghint">Las de abajo son las que miraste al empezar. Las cartas nuevas se agregan al final.</p>
+    </section>
+    <div class="log">${v.log.map(l => `<span>${esc(l)}</span>`).join("")}</div>
+    ${ojoRules}${initial}${end}`;
 }
 
 /* ===================== Once Rondas: armar combinaciones a mano ===================== */
@@ -1836,7 +2268,7 @@ function render(){
   if (S.screen === "invite" || S.screen === "joining") app.innerHTML = renderInvite();
   else if (S.screen === "home" || !S.view) app.innerHTML = renderHome();
   else if (S.view.phase === "lobby") app.innerHTML = net + renderLobby(S.view);
-  else app.innerHTML = net + (S.view.game === "truco" ? renderTruco(S.view) : renderGame(S.view));
+  else app.innerHTML = net + (S.view.game === "truco" ? renderTruco(S.view) : S.view.game === "ojo" ? renderOjo(S.view) : renderGame(S.view));
   bind(); updateChat();
 }
 function readName(){ const el = $("#nm"); const n = (el ? el.value : S.name).trim().slice(0, 20); if (!n){ toast("Escribe tu nombre primero."); el && el.focus(); return false; } S.name = n; try{ localStorage.setItem("cv_name", n); }catch(e){} return true; }
@@ -1871,6 +2303,27 @@ function bind(){
     if (installEvt){ const ev = installEvt; installEvt = null; ev.prompt(); try { await ev.userChoice; } catch(e){} render(); return; }
     S.showInstall = !S.showInstall; render();
     const box = $("#installSteps"); if (box) box.scrollIntoView({behavior:"smooth", block:"nearest"});
+  });
+  /* Ojo de Gato */
+  on("#oDeck", () => send({t:"drawDeck"}));
+  on("#oDisc", () => send({t:"takeDiscard"}));
+  on("#oMiau", () => send({t:"miau"}));
+  on("#oDiscard", () => send({t:"discardDrawn"}));
+  on("#oSkip", () => { S.oSwapOwn = null; send({t:"skipPower"}); });
+  on("#oSnap", () => { S.snapMode = !S.snapMode; render(); });
+  on("#oAck", () => send({t:"ack"}));
+  document.querySelectorAll("[data-mode-o]").forEach(b => b.onclick = () => send({t:"setMode", mode:b.dataset.modeO}));
+  document.querySelectorAll("[data-own]").forEach(el => el.onclick = () => {
+    const s = Number(el.dataset.own), o = S.view.or, step = o.turn === S.view.me ? o.step : null;
+    if (S.snapMode){ S.snapMode = false; send({t:"snap", slot:s}); return; }
+    if (step === "drawn" || step === "took"){ send({t:"swapDrawn", slot:s}); return; }
+    if (step === "power" && o.power === "peekOwn"){ send({t:"peekOwn", slot:s}); return; }
+    if (step === "power" && o.power === "swap"){ S.oSwapOwn = s; render(); }
+  });
+  document.querySelectorAll("[data-op]").forEach(el => el.onclick = () => {
+    const p = Number(el.dataset.op), s = Number(el.dataset.os), o = S.view.or;
+    if (o.power === "peekOther"){ send({t:"peekOther", p, slot:s}); return; }
+    if (o.power === "swap" && S.oSwapOwn != null){ const own = S.oSwapOwn; S.oSwapOwn = null; send({t:"swap", slot:own, p, pslot:s}); }
   });
   on("#tPlay", () => { if (S.sel !== null){ const id = S.sel; S.sel = null; send({t:"play", id}); } });
   document.querySelectorAll("[data-call]").forEach(b => b.onclick = () => {
@@ -1932,6 +2385,7 @@ render();
 $("#chatBtn").onclick = () => { S.chatOpen = !S.chatOpen; updateChat(); if (S.chatOpen) setTimeout(() => $("#chatInput").focus(), 50); };
 $("#chatClose").onclick = () => { S.chatOpen = false; updateChat(); };
 $("#chatForm").onsubmit = e => { e.preventDefault(); const i = $("#chatInput"); sendChat(i.value); i.value = ""; i.focus(); };
+document.querySelectorAll("#chatQuick [data-q]").forEach(b => b.onclick = () => sendChat(b.dataset.q));
 /* Abierta desde un enlace de invitación y con nombre guardado: entra directo a la sala. */
 if (urlCode && S.name) joinRoom(urlCode);
 setInterval(() => { if (S.screen === "joining") render(); }, 4000);
